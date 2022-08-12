@@ -94,8 +94,10 @@ Substrate to Ethereum message
 Ethereum to Substrate message
 
 
+![image](https://user-images.githubusercontent.com/20982317/184415250-eb80da64-b63e-4817-828e-307cc6b0fede.png)
 
-References
+
+### References
 
 https://github.com/paritytech/grandpa-bridge-gadget/tree/master/docs  Beefy docs
 
