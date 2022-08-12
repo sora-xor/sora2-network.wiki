@@ -40,7 +40,7 @@ User interact with ‘burn’ extrinsic
 
 Pallet used to handle ERC20 tokens transfers
 
-This pallet interact with ERC20App.sol for sidechain ERC20 tokens and with SidechainApp for tokens owned by Sora
+This pallet interact with ERC20App.sol for sidechain ERC20 tokens and with SidechainApp for tokens owned by SORA
 
 User interact with ‘burn’ extrinsic
 
@@ -82,7 +82,7 @@ Handle common ERC20 tokens transfers
 
 **SidechainApp**
 
-Handle transfers with tokens owned by Sora
+Handle transfers with tokens owned by SORA
 
 **Sequence diagrams**
 
@@ -149,7 +149,7 @@ Mordor network (chainId = 63) [Link](https://core-geth.org/contribute-to-mordor)
 
 This article explains how to make transfers in trustless ethereum bridge and watch on transfer progress
 
-## Sora → Ethereum
+## SORA → Ethereum
 
 We have 2 bridge pallets for different asset kinds: **ethApp** for native Ethereum tokens and **erc20App** for ERC20 contracts(both native and external). To transfer tokens to Ethereum you need to call **ethApp.burn(networkId, recipient, amount)** or **erc20App.burn(networkId, recipient, amount)**. Also now available **evmBridgeProxy.burn(networkId, assetId, recipient, amount)**, which is support all asset kinds
 
@@ -170,15 +170,15 @@ We have 2 bridge pallets for different asset kinds: **ethApp** for native Ethere
 1. Update state on Ethereum side (2/2)… **completeSignatureCommitment** function is called in **BeefyLightClient** on Ethereum side by relayer
 1. Submitting messages… **incentivizedInboundChannel.submit** is called on Ethereum side by relayer
 
-## Ethereum → Sora
+## Ethereum → SORA
 
-User need to call one of those functions to transfer tokens from Ethereum to Sora:
+User need to call one of those functions to transfer tokens from Ethereum to SORA:
 
 1. **ethApp.lock(bytes32 recipient)** - should be used for native Ethereum tokens. Amount is passed as msg.value of transaction.
 1. **erc20App.lock(address token, bytes32 recipient, uint256 amount)** - should be used for external (created by another companies and users) ErC20 tokens.
-1. **sidechainApp.lock(address token, bytes32 recipient, uint256 amount)** - should be used for tokens which is native for Sora network (PSWAP, VAL, XOR, CERES)
+1. **sidechainApp.lock(address token, bytes32 recipient, uint256 amount)** - should be used for tokens which is native for SORA network (PSWAP, VAL, XOR, CERES)
 
-**recipient** - address in Sora network
+**recipient** - address in SORA network
 
 **token** - address of token to be transferred. Bridge contract should have enough allowance
 
@@ -186,7 +186,7 @@ User need to call one of those functions to transfer tokens from Ethereum to Sor
 
 ### Watching progress
 
-As in previous bridge implementation we need to wait 30 blocks until transaction can be included in Sora network. ethereumLightClient.finalizedBlock storage contains latest block which is considered as finalized in Ethereum light client. When block with transfer transaction is finalized, relayer can import transaction with incentivizedInboundChannel.submit extrinsic and tokens will be minted/unlocked on Sora side.
+As in previous bridge implementation we need to wait 30 blocks until transaction can be included in SORA network. ethereumLightClient.finalizedBlock storage contains latest block which is considered as finalized in Ethereum light client. When block with transfer transaction is finalized, relayer can import transaction with incentivizedInboundChannel.submit extrinsic and tokens will be minted/unlocked on SORA side.
 
 **Progress:**
 
