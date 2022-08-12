@@ -40,9 +40,9 @@ Mordor network (chainId = 63) [Link](https://core-geth.org/contribute-to-mordor)
 
 This article explains how to make transfers in trustless ethereum bridge and watch on transfer progress
 
-**Sora → Ethereum**
+## Sora → Ethereum
 
-We have 2 bridge pallets for different asset kinds: ethApp for native Ethereum tokens and erc20App for ERC20 contracts(both native and external). To transfer tokens to Ethereum you need to call ethApp.burn(networkId, recipient, amount) or erc20App.burn(networkId, recipient, amount). Also now available evmBridgeProxy.burn(networkId, assetId, recipient, amount), which is support all asset kinds
+We have 2 bridge pallets for different asset kinds: **ethApp** for native Ethereum tokens and **erc20App** for ERC20 contracts(both native and external). To transfer tokens to Ethereum you need to call **ethApp.burn(networkId, recipient, amount)** or **erc20App.burn(networkId, recipient, amount)**. Also now available **evmBridgeProxy.burn(networkId, assetId, recipient, amount)**, which is support all asset kinds
 
 **networkId** (U256) - chainId of selected Ethereum network
 
@@ -56,15 +56,12 @@ We have 2 bridge pallets for different asset kinds: ethApp for native Ethereum t
 
 **Progress:**
 
-Message in queue… After **burn** transaction is placed in queue **(incentivizedOutboundChannel.messageQueues(networkId))** and **MessageAccepted(nonce)** event is created
+1. Message in queue… After **burn** transaction is placed in queue **(incentivizedOutboundChannel.messageQueues(networkId))** and **MessageAccepted(nonce)** event is created
+1. Update state on Ethereum side (1/2)… **newSignatureCommitment** function is called in BeefyLightClient on Ethereum side by relayer
+1. Update state on Ethereum side (2/2)… **completeSignatureCommitment** function is called in **BeefyLightClient** on Ethereum side by relayer
+1. Submitting messages… **incentivizedInboundChannel.submit** is called on Ethereum side by relayer
 
-Update state on Ethereum side (1/2)… **newSignatureCommitment** function is called in BeefyLightClient on Ethereum side by relayer
-
-Update state on Ethereum side (2/2)… **completeSignatureCommitment** function is called in **BeefyLightClient** on Ethereum side by relayer
-
-Submitting messages… **incentivizedInboundChannel.submit** is called on Ethereum side by relayer
-
-** Ethereum → Sora**
+## Ethereum → Sora
 
 User need to call one of those functions to transfer tokens from Ethereum to Sora:
 
@@ -78,7 +75,7 @@ User need to call one of those functions to transfer tokens from Ethereum to Sor
 
 **amount** - amount of tokens
 
-**Watching progress**
+### Watching progress
 
 As in previous bridge implementation we need to wait 30 blocks until transaction can be included in Sora network. ethereumLightClient.finalizedBlock storage contains latest block which is considered as finalized in Ethereum light client. When block with transfer transaction is finalized, relayer can import transaction with incentivizedInboundChannel.submit extrinsic and tokens will be minted/unlocked on Sora side.
 
