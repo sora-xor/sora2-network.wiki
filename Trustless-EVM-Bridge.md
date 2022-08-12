@@ -1,3 +1,110 @@
+# Trustless Ethereum bridge with BEEFY proofs
+
+## Ethereum light client
+
+Ethereum light client is based on a [merkle proofs of a DAG](https://github.com/tranvictor/ethashproof#explanations). Ethereum block considered as finalized after 30 confirmations
+
+## Substrate light client
+
+To verify messages from substrate on Ethereum side we use light client based on BEEFY. Full validation of BEEFY commitment require to send at least 2/3 of validator signatures which is require a lot of gas on Ethereum side. Instead we use small randomized subset of signatures to verify BEEFY commitment. 
+
+## Pallets
+
+**ethereum-light-client**
+
+Pallet used to validate and store Ethereum headers and for transaction receipts verification. 
+
+Relayer interact with this pallet via ‘import_header’ extrinsic
+
+**basic(incentivized)-inbound-channel**
+
+Pallet used to send messages from Ethereum. This pallet use ethereum-light-client pallet to verify receipt
+
+Relayer interact with this pallet via ‘submit’ extrinsic
+
+**basic(incentivized)-outbound-channel**
+
+Pallet used by another pallets to send messages to Ethereum. Every 10 blocks creates commitment with queued messages. Messages is saved in offchain DB, commitment hash with network id and channel id added to digest.
+
+**dispatch**
+
+Pallet used by inbound channels to decode and dispatch calls
+
+**eth-app**
+
+Pallet used to handle native Ethereum token transfers
+
+User interact with ‘burn’ extrinsic
+
+**erc20-app**
+
+Pallet used to handle ERC20 tokens transfers
+
+This pallet interact with ERC20App.sol for sidechain ERC20 tokens and with SidechainApp for tokens owned by Sora
+
+User interact with ‘burn’ extrinsic
+
+**migration-app**
+
+Pallet used to migrate from old Ethereum bridge.
+
+**leaf-provider**
+
+This pallet provides MMR leaf extra data with hash of the digest items used by bridge
+
+## Smart contracts
+
+**BeefyLightClient**
+
+Contract used to update MMR tree root and validators Merkle tree root
+
+Relayer interact with `newSignatureCommitment` and `completeSignatureCommitment` functions
+
+**ValidatorRegistry**
+
+Used to functions to store and verify validators
+
+**Basic(Incentivized)InboundChannel**
+
+Used by relayer to submit commitments from Substrate. Verifies commitment using BeefyLightClient and dispatch calls to App contracts
+
+**Basic(Incentivized)OutboundChannel**
+
+Used by App contracts to send messages to Substrate. Works only with allowed contracts
+
+**EthApp** 
+
+Handle native Ethereum token transfers
+
+**ERC20App**
+
+Handle common ERC20 tokens transfers
+
+**SidechainApp**
+
+Handle transfers with tokens owned by Sora
+
+**Sequence diagrams**
+
+Substrate to Ethereum message
+
+![image](https://user-images.githubusercontent.com/20982317/184415127-19239676-3010-4313-86fe-dbae00b7e559.png)
+
+
+Ethereum to Substrate message
+
+
+
+References
+
+https://github.com/paritytech/grandpa-bridge-gadget/tree/master/docs  Beefy docs
+
+https://github.com/soramitsu/sora2-substrate/blob/substrate-4.0.0/BRIDGE.md Bridge setup guide
+
+https://github.com/Snowfork/snowbridge/tree/main/docs Snowbridge docs
+
+https://github.com/tranvictor/ethashproof#explanations  DAG merkle proof
+
 # Testnet Bridge Endpoints
 
 * `wss://ws.framenode-1.b1.stg1.sora2.soramitsu.co.jp`
