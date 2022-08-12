@@ -86,12 +86,12 @@ Handle transfers with tokens owned by Sora
 
 **Sequence diagrams**
 
-Substrate to Ethereum message
+Substrate to Ethereum message sequence
 
 ![image](https://user-images.githubusercontent.com/20982317/184415127-19239676-3010-4313-86fe-dbae00b7e559.png)
 
 
-Ethereum to Substrate message
+Ethereum to Substrate message sequence
 
 
 ![image](https://user-images.githubusercontent.com/20982317/184415250-eb80da64-b63e-4817-828e-307cc6b0fede.png)
