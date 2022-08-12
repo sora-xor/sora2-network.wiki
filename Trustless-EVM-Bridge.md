@@ -1,4 +1,4 @@
-## Testnet Bridge Endpoints
+# Testnet Bridge Endpoints
 
 * `wss://ws.framenode-1.b1.stg1.sora2.soramitsu.co.jp`
 * [rpc.framenode-1.b1.stg1.sora2.soramitsu.co.jp](http://rpc.framenode-1.b1.stg1.sora2.soramitsu.co.jp/)
