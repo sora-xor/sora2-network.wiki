@@ -99,13 +99,13 @@ Ethereum to Substrate message sequence
 
 ### References
 
-https://github.com/paritytech/grandpa-bridge-gadget/tree/master/docs  Beefy docs
+[Beefy Docs](https://github.com/paritytech/grandpa-bridge-gadget/tree/master/docs)
 
-https://github.com/soramitsu/sora2-substrate/blob/substrate-4.0.0/BRIDGE.md Bridge setup guide
+[Bridge Setup Guide](https://github.com/soramitsu/sora2-substrate/blob/9bd9e91039ee91c037f4d13e0a6ba690e5b45f4f/BRIDGE.md)
 
-https://github.com/Snowfork/snowbridge/tree/main/docs Snowbridge docs
+[Snowbridge Docs](https://github.com/Snowfork/snowbridge/tree/main/docs)
 
-https://github.com/tranvictor/ethashproof#explanations  DAG merkle proof
+[DAG Merkle Proof](https://github.com/tranvictor/ethashproof#explanations)
 
 # Testnet Bridge Endpoints
 
