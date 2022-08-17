@@ -1,4 +1,4 @@
-# Quick start for Trustless Ethereum bridge
+# Quick start for Trustless EVM bridge to Ethereum
 ## Run ethereum node
 
 [Docs](https://www.ethdocs.org/en/latest/network/test-networks.html#setting-up-a-local-private-testnet)
