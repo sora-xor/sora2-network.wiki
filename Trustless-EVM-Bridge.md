@@ -101,7 +101,7 @@ Ethereum to Substrate message sequence
 
 [Beefy Docs](https://github.com/paritytech/grandpa-bridge-gadget/tree/master/docs)
 
-[Bridge Setup Guide](https://github.com/soramitsu/sora2-substrate/blob/9bd9e91039ee91c037f4d13e0a6ba690e5b45f4f/BRIDGE.md)
+[Bridge Setup Guide](https://github.com/sora-xor/sora2-network/wiki/Quick-start-for-Trustless-Ethereum-bridge)
 
 [Snowbridge Docs](https://github.com/Snowfork/snowbridge/tree/main/docs)
 
